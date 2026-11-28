@@ -2,7 +2,7 @@ extends Node3D
 
 @export var player_scene: PackedScene
 
-@onready var spawn_point: Marker3D = $SpawnMain
+@onready var spawn_point: Marker3D = $Spawn/SpawnMain
 @onready var fly_camera: Node3D = $FlyCamera
 
 func _ready() -> void:

@@ -21,13 +21,10 @@ func _process(_delta: float) -> void:
 		jump_pressed.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(aim):
-		is_aiming = true
-	elif event.is_action_released(aim):
-		is_aiming = false
-
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
-		look_delta += event.relative
+	# Mouselook implemented using 'screen_relative' for resolution-independent sensitivity
+	if event is InputEventMouseMotion:
+		look_delta.x += event.screen_relative.x
+		look_delta.y -= event.screen_relative.y
 
 func consume_look_delta() -> Vector2:
 	var delta := look_delta

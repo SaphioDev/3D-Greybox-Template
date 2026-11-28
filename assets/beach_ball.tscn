@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ns2ryn1y01u1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_viq5h"]
+friction = 0.5
+bounce = 0.85
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2l7hf"]
+radius = 0.3
+
+[node name="BeachBall" type="RigidBody3D" unique_id=1995805693]
+mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_viq5h")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=556336307]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 0.3
+radial_segments = 30
+rings = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=102970927]
+shape = SubResource("SphereShape3D_2l7hf")

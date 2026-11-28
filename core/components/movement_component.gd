@@ -8,14 +8,15 @@ extends Node
 
 @export_group("Movement")
 @export var move_speed: float = 6.0
+@export var sprint_speed_multiplier: float = 1.3
 @export var acceleration: float = 40.0
 @export var friction: float = 35.0
 @export var rotation_speed: float = 12.0
 
 @export_group("Jump & Gravity")
-@export var jump_height: float = 1.6
-@export var time_to_peak: float = 0.4
-@export var time_to_descent: float = 0.35
+@export var jump_height: float = 1.252
+@export var time_to_peak: float = 0.3
+@export var time_to_descent: float = 0.264
 
 var _jump_velocity: float
 var _jump_gravity: float
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if not body or not input:
 		return
 	
-	# Apply asymmetric gravity (snappier fall than rise)
+	# Apply asymmetric gravity
 	if not body.is_on_floor():
 		var grav := _jump_gravity if body.velocity.y > 0.0 else _fall_gravity
 		body.velocity.y += grav * delta
@@ -51,25 +52,19 @@ func _physics_process(delta: float) -> void:
 		_wants_jump = false
 		
 	# Convert 2D input to camera-relative 3D direction
-	var cam_basis := camera_rig.global_transform.basis if camera_rig else body.global_transform.basis
-	var forward := -cam_basis.z
-	var right := cam_basis.x
-	forward.y = 0.0
-	right.y = 0.0
-	forward = forward.normalized()
-	right = right.normalized()
-	
-	var wish_dir := (right * input.move_dir.x + forward * -input.move_dir.y).normalized()
+	var cam_basis: Basis = camera_rig.get_planar_basis() if camera_rig else Basis.IDENTITY
+	var wish_dir: Vector3 = (cam_basis * Vector3(input.move_dir.x, 0.0, input.move_dir.y)).normalized()
 	
 	# Horizontal acceleration / friction
 	var horizontal_vel := Vector3(body.velocity.x, 0.0, body.velocity.z)
-	if wish_dir != Vector3.ZERO:
+	if wish_dir.length_squared() > 0.001:
 		horizontal_vel = horizontal_vel.move_toward(wish_dir * move_speed, acceleration * delta)
 		if visuals:
-			var target_angel := atan2(-wish_dir.x, -wish_dir.z)
-			visuals.rotation.y = lerp_angle(visuals.rotation.y, target_angel, rotation_speed * delta)
+			var target_angle := atan2(-wish_dir.x, -wish_dir.z)
+			visuals.rotation.y = lerp_angle(visuals.rotation.y, target_angle, rotation_speed * delta)
 	else:
 		horizontal_vel = horizontal_vel.move_toward(Vector3.ZERO, friction * delta)
+		
 		
 	body.velocity.x = horizontal_vel.x
 	body.velocity.z = horizontal_vel.z

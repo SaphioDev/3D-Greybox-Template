@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d0w6b7s3nbfyq" path="res://assets/textures/grid_light.png" id="4_viq5h"]
 [ext_resource type="Texture2D" uid="uid://dldowwojl6qsm" path="res://assets/textures/grid_dark.png" id="4_vw065"]
 [ext_resource type="PackedScene" uid="uid://cp6sc5s3gawk6" path="res://core/fly_camera.tscn" id="6_12cyd"]
+[ext_resource type="PackedScene" uid="uid://ns2ryn1y01u1" path="res://assets/beach_ball.tscn" id="9_viq5h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t8tje"]
 
@@ -118,9 +119,11 @@ size = Vector3(1.1, 4.8320313, 2.5)
 material = SubResource("StandardMaterial3D_0aavq")
 
 [node name="ArenaBox5" type="CSGBox3D" parent="Geometry" unique_id=96353855]
-transform = Transform3D(0.49767303, 0, -0.8673647, 0, 1, 0, 0.8673647, 0, 0.49767303, 19.254913, 2.250002, -6.133565)
+transform = Transform3D(0.49767303, 0, -0.8673647, 0, 1, 0, 0.8673647, 0, 0.49767303, 19.701927, 2.2036152, -7.172663)
 use_collision = true
-size = Vector3(1.1, 2.5, 2.5)
+collision_layer = 16
+collision_mask = 16
+size = Vector3(1.0706544, 2.5927734, 3.984375)
 material = SubResource("StandardMaterial3D_0aavq")
 
 [node name="ArenaBoxBig" type="CSGBox3D" parent="Geometry" unique_id=1094471717]
@@ -129,17 +132,41 @@ use_collision = true
 size = Vector3(6, 3, 6)
 material = SubResource("StandardMaterial3D_qp2c0")
 
-[node name="Spawn" type="CSGCylinder3D" parent="Geometry" unique_id=1180656811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9934739, 0)
+[node name="FlyCamera" parent="." unique_id=1352115022 instance=ExtResource("6_12cyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8350608, 10.071487)
+
+[node name="Spawn" type="CSGCylinder3D" parent="." unique_id=1180656811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9016547, 0)
 smoothing_angle = 94.2
 use_collision = true
 radius = 1.5
 height = 0.05
 material = SubResource("StandardMaterial3D_grqrl")
 
-[node name="FlyCamera" parent="." unique_id=1352115022 instance=ExtResource("6_12cyd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8350608, 10.071487)
-
-[node name="SpawnMain" type="Marker3D" parent="." unique_id=1235670576]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0)
+[node name="SpawnMain" type="Marker3D" parent="Spawn" unique_id=1235670576]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.0239377, 0)
 gizmo_extents = 0.66
+
+[node name="Interactables" type="Node3D" parent="." unique_id=915311102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.314395)
+
+[node name="BeachBall" parent="Interactables" unique_id=1995805693 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 8, -7)
+
+[node name="BeachBall2" parent="Interactables" unique_id=1827129752 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7008028, 8, -7)
+
+[node name="BeachBall3" parent="Interactables" unique_id=1286547975 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8815975, 9.472848, -7)
+
+[node name="BeachBall4" parent="Interactables" unique_id=647653915 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8815975, 9.472848, -3.3287735)
+
+[node name="BeachBall5" parent="Interactables" unique_id=1817009098 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39517498, 9.472848, -3.3287735)
+
+[node name="BeachBall6" parent="Interactables" unique_id=114958593 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7756629, 9.472848, -6.309808)
+
+[node name="BeachBall7" parent="Interactables" unique_id=1655374398 instance=ExtResource("9_viq5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7756629, 8.981848, -1.1952353)
